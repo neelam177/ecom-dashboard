@@ -1,11 +1,11 @@
-import Image from "next/image";
-import {Button} from "react-bootstrap";
-
+"use client";
+import Header from "@/sections/Header";
+import Protected from "@/sections/Protected";
 export default function Home() {
   return (
-  <div>
-   <button>Normal button </button>
-   <Button>Bootstrap</Button>
-  </div>
+    <div>
+      <Protected/>
+      <h1>E-Commerce Project</h1>
+    </div>
   );
 }
