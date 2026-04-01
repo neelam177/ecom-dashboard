@@ -1,11 +1,13 @@
 "use client";
 import Header from "@/sections/Header";
 import Protected from "@/sections/Protected";
+import ProdctList from "@/sections/ProdctList";
 export default function Home() {
   return (
     <div>
-      <Protected/>
-      <h1>E-Commerce Project</h1>
+      <Protected >
+        <ProdctList />
+      </Protected>
     </div>
   );
 }

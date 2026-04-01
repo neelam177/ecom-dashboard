@@ -1,18 +1,24 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import Header from "@/sections/Header";
 
-export default function Protected() {
+interface ProtectedProps {
+    children: ReactNode;
+}
+
+export default function Protected({ children }: ProtectedProps) {
     const router = useRouter();
+    const [isReady, setIsReady] = useState(false);
+
     useEffect(() => {
-        if (localStorage.getItem('user-info')) {
-            router.push("/add");
+        if (!localStorage.getItem('user-info')) {
+            router.push("/registration");
+        } else {
+            setIsReady(true);
         }
-    }, []);
-    return (
-        <div>
-           
-        </div>
-    )
+    }, [router]);
+
+    if (!isReady) return null; // prevent flicker
+
+    return <>{children}</>;
 }

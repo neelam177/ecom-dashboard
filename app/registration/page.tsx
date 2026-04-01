@@ -13,11 +13,11 @@ export default function RegistrationPage() {
         if (localStorage.getItem('user-info')) {
             router.push("/add");
         }
-    }, []);
+    }, []);  //step 2
 
     async function signUp() {
         let items = { name, password, email };
-        console.warn(items);
+        // console.warn(items);
 
         let result = await fetch('http://localhost:8000/api/register', {
             method: 'POST',
@@ -27,9 +27,8 @@ export default function RegistrationPage() {
                 "Accept": 'application/json'
             }
         });
-
         result = await result.json();
-        localStorage.setItem("user-info", JSON.stringify(result));
+        localStorage.setItem("user-info", JSON.stringify(result));  //step 1
         // console.warn("result", result);
         router.push('/add');
     }
