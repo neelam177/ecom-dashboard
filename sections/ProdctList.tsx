@@ -36,8 +36,8 @@ const ProdctList = () => {
     return (
         <div>
             <Header />
-            <h1>Product List</h1>
-            <table className="table">
+            <h1 className='text-center'>Product List</h1>
+            <table className="table container">
                 <thead>
                     <tr>
                         <th scope="col">Id</th>
